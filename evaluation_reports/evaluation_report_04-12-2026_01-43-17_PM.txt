@@ -1,0 +1,19 @@
+AI QA AGENT - DEEPEVAL EVALUATION REPORT
+============================================================
+
+Evaluation Date & Time: 04-12-2026 01:43:17 PM IST
+
+ORIGINAL SOFTWARE REQUIREMENT
+------------------------------------------------------------
+An e-commerce application should allow registered users to add products to their shopping cart, update product quantities and proceed to checkout. Users should not be allowed to checkout if their cart is empty.
+
+EVALUATION METRICS
+------------------------------------------------------------
+Metric Name: Test Case Quality [GEval]
+Quality Score: 1.00
+Threshold: 0.7
+Evaluation Status: PASSED
+Reason: The actual output thoroughly covers all requirements from the input including adding products, updating quantities, and proceeding to checkout. It successfully includes positive, negative, and edge test cases with clear and unambiguous test steps and expected results. Assumptions are clearly separated and logical.
+
+============================================================
+EVALUATION REPORT COMPLETED

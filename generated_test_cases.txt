@@ -1,0 +1,108 @@
+AI QA AGENT - TEST CASE REPORT
+Generated Date & Time: 04-12-2026 01:30:25 PM
+
+### Assumptions
+*(Clearly separated from confirmed requirements; utilized strictly to design the test cases below)*
+* **Assumption 1:** "Registered users" implies the user must be authenticated (logged in) to perform these cart and checkout actions.
+* **Assumption 2:** The "shopping cart" functions as a temporary holding area prior to checkout.
+* **Assumption 3:** Proceeding to checkout transitions the user to a separate checkout workflow (payment/shipping details), which is outside the scope of this specific requirement.
+
+---
+
+### Test Cases
+
+#### 1. Positive Test Cases
+
+* **Test Case ID:** TC_POS_001
+* **Test Scenario:** Registered user successfully adds a product to the shopping cart.
+* **Preconditions:** 
+  1. The user is a registered user.
+  2. The user is logged into the application.
+  3. A product is available to view.
+* **Test Steps:**
+  1. Navigate to a product detail or listing page.
+  2. Select the option to add the product to the shopping cart.
+  3. Navigate to the shopping cart view.
+* **Expected Result:** The product is successfully added and displayed in the user's shopping cart.
+
+* **Test Case ID:** TC_POS_002
+* **Test Scenario:** Registered user successfully updates the quantity of a product in the shopping cart.
+* **Preconditions:** 
+  1. The user is a registered user.
+  2. The user is logged into the application.
+  3. At least one product is present in the user's shopping cart.
+* **Test Steps:**
+  1. Navigate to the shopping cart.
+  2. Locate the product and modify its quantity (e.g., increase from 1 to 3).
+  3. Save or apply the quantity update.
+* **Expected Result:** The shopping cart updates successfully and reflects the new product quantity.
+
+* **Test Case ID:** TC_POS_003
+* **Test Scenario:** Registered user successfully proceeds to checkout with a non-empty cart.
+* **Preconditions:** 
+  1. The user is a registered user.
+  2. The user is logged into the application.
+  3. The shopping cart contains at least one product.
+* **Test Steps:**
+  1. Navigate to the shopping cart.
+  2. Select the "Proceed to Checkout" option.
+* **Expected Result:** The system allows the user to leave the cart and transition to the checkout process.
+
+---
+
+<h4>2. Negative Test Cases</h4>
+
+* **Test Case ID:** TC_NEG_001
+* **Test Scenario:** Unregistered (guest) user attempts to add products to a shopping cart.
+* **Preconditions:** 
+  1. The user is not registered or not logged into the application.
+* **Test Steps:**
+  1. Navigate to a product page.
+  2. Attempt to select the option to add the product to the shopping cart.
+* **Expected Result:** The system prevents the action and/or prompts the user to log in/register (per Assumption 1).
+
+* **Test Case ID:** TC_NEG_002
+* **Test Scenario:** Registered user attempts to proceed to checkout with an empty shopping cart.
+* **Preconditions:** 
+  1. The user is a registered user.
+  2. The user is logged into the application.
+  3. The shopping cart is completely empty.
+* **Test Steps:**
+  1. Navigate to the shopping cart.
+  2. Attempt to select the "Proceed to Checkout" option.
+* **Expected Result:** The system prevents the user from proceeding to checkout.
+
+* **Test Case ID:** TC_NEG_003
+* **Test Scenario:** Unregistered user attempts to proceed to checkout.
+* **Preconditions:** 
+  1. The user is not registered or not logged into the application.
+* **Test Steps:**
+  1. Attempt to access the checkout flow or proceed to checkout directly.
+* **Expected Result:** The system prevents the user from proceeding to checkout (per AC1 and Assumption 1).
+
+---
+
+<h4>3. Boundary and Edge Test Cases</h4>
+
+* **Test Case ID:** TC_BE_001
+* **Test Scenario:** Registered user proceeds to checkout with exactly one product in the cart (Lower boundary of valid checkout).
+* **Preconditions:** 
+  1. The user is a registered user.
+  2. The user is logged into the application.
+  3. Exactly one product (quantity of 1) is in the shopping cart.
+* **Test Steps:**
+  1. Navigate to the shopping cart.
+  2. Select the "Proceed to Checkout" option.
+* **Expected Result:** The system successfully allows the user to proceed to checkout.
+
+* **Test Case ID:** TC_BE_002
+* **Test Scenario:** Registered user updates a product quantity to zero.
+* **Preconditions:** 
+  1. The user is a registered user.
+  2. The user is logged into the application.
+  3. A product with a quantity of 1 is in the shopping cart.
+* **Test Steps:**
+  1. Navigate to the shopping cart.
+  2. Update the product quantity to `0`.
+  3. Save or apply the update.
+* **Expected Result:** The product is removed, leaving the cart empty (and consequently, checking out from this state should be blocked as per TC_NEG_002).
