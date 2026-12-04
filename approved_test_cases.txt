@@ -1,0 +1,36 @@
+TC_POS_001: Registered user successfully adds a product to the shopping cart.
+* **Test Case ID:** TC_POS_001
+* **Test Scenario:** Registered user successfully adds a product to the shopping cart.
+* **Preconditions:**
+  1. The user is a registered user.
+  2. The user is logged into the application.
+  3. A product is available to view.
+* **Test Steps:**
+  1. Navigate to a product detail or listing page.
+  2. Select the option to add the product to the shopping cart.
+  3. Navigate to the shopping cart view.
+* **Expected Result:** The product is successfully added and displayed in the user's shopping cart.
+
+TC_POS_003: Registered user successfully proceeds to checkout with a non-empty cart.
+* **Test Case ID:** TC_POS_003
+* **Test Scenario:** Registered user successfully proceeds to checkout with a non-empty cart.
+* **Preconditions:**
+  1. The user is a registered user.
+  2. The user is logged into the application.
+  3. The shopping cart contains at least one product.
+* **Test Steps:**
+  1. Navigate to the shopping cart.
+  2. Select the "Proceed to Checkout" option.
+* **Expected Result:** The system allows the user to leave the cart and transition to the checkout process.
+
+TC_BE_001: Registered user proceeds to checkout with exactly one product in the cart.
+* **Test Case ID:** TC_BE_001
+* **Test Scenario:** Registered user proceeds to checkout with exactly one product in the cart (Lower boundary of valid checkout).
+* **Preconditions:**
+  1. The user is a registered user.
+  2. The user is logged into the application.
+  3. Exactly one product (quantity of 1) is in the shopping cart.
+* **Test Steps:**
+  1. Navigate to the shopping cart.
+  2. Select the "Proceed to Checkout" option.
+* **Expected Result:** The system successfully allows the user to proceed to checkout.
